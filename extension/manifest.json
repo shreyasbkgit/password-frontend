@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "SecurePass",
+  "version": "1.0",
+  "description": "Secure password manager with email OTP login and auto site detection.",
+  "action": {
+    "default_title": "SecurePass"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "http://localhost:5000/",
+    "https://password-backend-ecru.vercel.app/"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup/popup.html",
+        "login/login.html"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
